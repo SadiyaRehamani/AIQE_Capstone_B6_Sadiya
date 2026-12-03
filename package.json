@@ -1,0 +1,20 @@
+{
+  "name": "aiqe_capstone_b6_20261203",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "ai:log": "node scripts/log-ai-usage.js",
+    "ai:report": "node scripts/report-ai-usage.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
+  }
+}
