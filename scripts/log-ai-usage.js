@@ -15,7 +15,7 @@ const missing = required.filter((name) => !getOption(name));
 
 if (missing.length) {
   console.error(`Missing required options: ${missing.map((name) => `--${name}`).join(', ')}`);
-  console.error("Example: node scripts/log-ai-usage.js --task \"Create test\" --tool \"GitHub Copilot\" --model \"MAI Code 2 Flash\" --prompt \"Create a login test\" --result \"Generated test and config\" --files tests/login.spec.ts");
+  console.error("Example: node scripts/log-ai-usage.js --task \"Create test\" --category \"test-generation\" --tool \"GitHub Copilot\" --model \"MAI Code 2 Flash\" --prompt \"Create a login test\" --result \"Generated test and config\" --files tests/login.spec.ts");
   process.exit(1);
 }
 
@@ -31,12 +31,14 @@ const entry = {
   id,
   timestamp,
   task: getOption('task'),
+  category: getOption('category') || 'general-assistance',
   tool: getOption('tool'),
   model: getOption('model'),
   prompt: getOption('prompt'),
   result: getOption('result'),
   files,
   humanReview: getOption('review') || 'Pending',
+  verification: getOption('verification') || 'Pending',
   evidence: getOption('evidence') || null,
 };
 

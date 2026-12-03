@@ -24,12 +24,14 @@ entries.forEach((entry, index) => {
   lines.push(`## ${index + 1}. ${entry.task}`, '');
   lines.push(`- **ID:** ${entry.id}`);
   lines.push(`- **Timestamp:** ${entry.timestamp}`);
+  lines.push(`- **Category:** ${entry.category || 'general-assistance'}`);
   lines.push(`- **Tool:** ${entry.tool}`);
   lines.push(`- **Model:** ${entry.model}`);
   lines.push(`- **Prompt:** ${entry.prompt}`);
   lines.push(`- **Result:** ${entry.result}`);
   lines.push(`- **Files:** ${entry.files.length ? entry.files.join(', ') : 'None recorded'}`);
   lines.push(`- **Human review:** ${entry.humanReview}`);
+  lines.push(`- **Verification:** ${entry.verification || 'Pending'}`);
   lines.push(`- **Evidence:** ${entry.evidence || 'None recorded'}`);
   lines.push('');
 });
