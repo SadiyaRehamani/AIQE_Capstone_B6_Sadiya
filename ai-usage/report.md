@@ -1,8 +1,8 @@
 # AI Usage Report
 
-Generated: 2026-12-05T06:42:16.307Z
+Generated: 2026-12-05T06:47:19.332Z
 
-Total recorded interactions: 9
+Total recorded interactions: 10
 
 ## 1. Initialize Playwright project
 
@@ -129,4 +129,18 @@ Total recorded interactions: 9
 - **Human review:** Human review confirmed sample-only test removal and no secret exposure
 - **Verification:** Final Chromium suite: 7 passed, 2 skipped due to missing token
 - **Evidence:** Local Playwright run on 2026-12-05
+
+## 10. Diagnose and fix GitHub Actions dependency mismatch
+
+- **ID:** ai-2026-12-05T06-47-19-097Z
+- **Timestamp:** 2026-12-05T06:47:19.097Z
+- **Category:** ci-cd
+- **Tool:** GitHub Copilot
+- **Model:** MAI Code 2 Flash
+- **Prompt:** Inspect the failed GitHub Actions workflow and repair npm lockfile synchronization
+- **Result:** Diagnosed package.json/package-lock.json dotenv mismatch, regenerated lockfile, and verified npm ci and Chromium suite
+- **Files:** package-lock.json
+- **Human review:** Human review required for dependency update and CI rerun
+- **Verification:** npm ci passed; Chromium suite 7 passed and 2 token-gated tests skipped; diff check passed
+- **Evidence:** GitHub Actions run 47490356303 and local validation on 2026-12-05
 
