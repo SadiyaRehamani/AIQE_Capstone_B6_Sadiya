@@ -66,8 +66,8 @@ jobs:
 
       - name: Run destructive combined E2E test
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_USERNAME: ${{ secrets.GITHUB_USERNAME }}
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+          GITHUB_USERNAME: ${{ secrets.GH_USERNAME }}
         run: npm run test:e2e
 
       - name: Upload E2E artifacts

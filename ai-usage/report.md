@@ -1,8 +1,8 @@
 # AI Usage Report
 
-Generated: 2026-12-05T06:47:19.332Z
+Generated: 2026-12-05T07:18:38.752Z
 
-Total recorded interactions: 10
+Total recorded interactions: 11
 
 ## 1. Initialize Playwright project
 
@@ -143,4 +143,18 @@ Total recorded interactions: 10
 - **Human review:** Human review required for dependency update and CI rerun
 - **Verification:** npm ci passed; Chromium suite 7 passed and 2 token-gated tests skipped; diff check passed
 - **Evidence:** GitHub Actions run 47490356303 and local validation on 2026-12-05
+
+## 11. Fix GitHub reserved secret name and configure username secret
+
+- **ID:** ai-2026-12-05T07-18-38-521Z
+- **Timestamp:** 2026-12-05T07:18:38.521Z
+- **Category:** ci-cd
+- **Tool:** GitHub Copilot
+- **Model:** MAI Code 2 Flash
+- **Prompt:** Correct GitHub Actions secret references after GITHUB_USERNAME prefix validation failure
+- **Result:** Renamed secret references to GH_PAT and GH_USERNAME and configured GH_USERNAME securely
+- **Files:** .github/workflows/playwright.yml
+- **Human review:** Workflow references and secret names reviewed; PAT intentionally not shared
+- **Verification:** GitHub workflow YAML has no diagnostics; GH_USERNAME secret is configured
+- **Evidence:** GitHub repository secret setup on 2026-12-05
 
