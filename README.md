@@ -24,8 +24,16 @@ A capstone project created to apply **AI Quality Engineering (AIQE)** concepts u
 .github/workflows/   GitHub Actions CI workflow
 ai-usage/            AI usage evidence, report, and usage policy
 scripts/             Evidence logging and report generation utilities
-tests/               Playwright end-to-end tests
+src/config/          Environment configuration
+src/pages/           UI page objects
+src/api/             GitHub API service classes
+src/utils/           Shared framework utilities
+test-data/           JSON test data
+tests/ui/            UI automation tests
+tests/api/           API automation tests
+tests/e2e/           Combined UI and API tests
 playwright.config.ts Playwright configuration
+.env.example         Environment variable template
 package.json         Project commands and dependencies
 ```
 
@@ -40,56 +48,67 @@ package.json         Project commands and dependencies
 
 ```sh
 npm ci
-npx playwright install
+npx playwright install chromium
+cp .env.example .env
 ```
+
+For public GitHub tests, the default environment values are sufficient. Add `GITHUB_TOKEN` to `.env` only when implementing authenticated API operations.
 
 ## Run tests
 
-Run the complete test suite:
+Run the complete Chromium test suite:
 
 ```sh
 npm test
 ```
 
-Run Chromium tests:
+Run the focused suites:
 
 ```sh
+npm run test:ui
+npm run test:api
+npm run test:e2e
 npm run test:chromium
-```
-
-Run the interactive Playwright UI:
-
-```sh
-npx playwright test --ui
-```
-
-Run a specific test file:
-
-```sh
-npx playwright test example
-```
-
-Debug tests:
-
-```sh
-npx playwright test --debug
 ```
 
 Open the generated HTML report:
 
 ```sh
-npx playwright show-report
+npm run test:report
 ```
 
 ## Configuration
 
 `playwright.config.ts` contains the test directory, browser projects, retries, workers, trace settings, and HTML reporting configuration.
 
-Playwright currently tests Desktop Chromium, Firefox, and WebKit. Mobile and branded-browser projects can be enabled in the configuration as needed.
+Playwright currently runs a single Desktop Chromium project. The framework can be extended with additional browser projects when needed.
+
+## Framework architecture
+
+- `src/pages/` contains Page Object Model classes for GitHub UI interactions.
+- `src/api/GithubApiService.ts` centralizes public and authenticated GitHub REST API operations.
+- `src/config/env.ts` loads local environment variables and supplies safe public defaults.
+- `src/utils/` contains reusable JSON data and screenshot helpers.
+- `test-data/github.json` stores non-secret repository and profile test data.
+- `tests/ui/` covers public GitHub UI behavior.
+- `tests/api/` validates public API responses and optional authenticated access.
+- `tests/e2e/` contains the token-gated repository create/UI verify/delete scenario.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    T[Playwright Tests] --> P[Page Objects]
+    T --> A[GitHub API Service]
+    T --> U[Data and Assertion Utilities]
+    P --> G[GitHub UI]
+    A --> R[GitHub REST API]
+    T --> X[HTML Report and Failure Artifacts]
+```
 
 ## Continuous integration
 
-`.github/workflows/playwright.yml` runs the suite on pushes and pull requests targeting `main` or `master`. It installs dependencies and browsers, executes all tests, and uploads the HTML report as a workflow artifact.
+`.github/workflows/playwright.yml` runs public UI and API suites on pushes and pull requests. It installs npm dependencies and Chromium, then uploads reports, screenshots, and traces. The destructive authenticated E2E suite is only enabled for push events and requires `GITHUB_TOKEN` and `GITHUB_USERNAME` repository secrets.
 
 ## AI-assisted development
 
@@ -132,6 +151,17 @@ Commit both `usage.jsonl` and `report.md` so the evidence remains visible in Git
 - Test results and CI artifacts support the human-review record.
 - The project owner remains responsible for correctness, security, licensing, and final decisions.
 
+## Security and limitations
+
+- Never commit `.env`, access tokens, cookies, or credentials.
+- The destructive E2E test requires `GITHUB_TOKEN` and is excluded from pull-request CI runs.
+- Public GitHub tests depend on network availability and public repository/profile state.
+- GitHub API rate limits may affect public and authenticated test runs.
+- Repository names use timestamps to avoid collisions; cleanup is implemented in `try/finally`.
+- Optional authenticated tests skip when `GITHUB_TOKEN` is not configured.
+
+Known future improvements include reusable API assertion helpers, test annotations, wider browser coverage, and dedicated requirement/test-case documentation.
+
 ## Contributing workflow
 
 1. Create or update a Playwright test or utility.
@@ -140,6 +170,12 @@ Commit both `usage.jsonl` and `report.md` so the evidence remains visible in Git
 4. Review the diff and AI evidence.
 5. Generate the AI usage report.
 6. Commit and push the changes.
+
+## Implementation plan
+
+Follow [`CAPSTONE_PLAN.md`](CAPSTONE_PLAN.md) for the complete step-by-step implementation, daily checklist, validation commands, and viva preparation plan.
+
+Current phase: **Step 1 project foundation is complete**. Continue with public UI Page Object Model tests in Step 2.
 
 ## Repository
 

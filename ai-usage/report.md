@@ -1,8 +1,8 @@
 # AI Usage Report
 
-Generated: 2026-12-03T22:58:51.998Z
+Generated: 2026-12-05T06:42:16.307Z
 
-Total recorded interactions: 4
+Total recorded interactions: 9
 
 ## 1. Initialize Playwright project
 
@@ -59,4 +59,74 @@ Total recorded interactions: 4
 - **Human review:** Human-readable output reviewed
 - **Verification:** npx playwright test: 6 passed; VS Code diagnostics: no errors
 - **Evidence:** Local Playwright run and diagnostics
+
+## 5. Document daily AIQE capstone implementation plan
+
+- **ID:** ai-2026-12-03T23-20-31-153Z
+- **Timestamp:** 2026-12-03T23:20:31.153Z
+- **Category:** documentation
+- **Tool:** GitHub Copilot
+- **Model:** MAI Code 2 Flash
+- **Prompt:** Create a step-by-step implementation and daily continuation plan for the GitHub Playwright UI and API capstone
+- **Result:** Added CAPSTONE_PLAN.md with status checklist, daily workflow, implementation steps, commands, evidence, and viva preparation
+- **Files:** CAPSTONE_PLAN.md, README.md
+- **Human review:** Plan reviewed for consistency with the problem statement
+- **Verification:** Pending project owner acceptance
+- **Evidence:** Workspace documentation update
+
+## 6. Step 2 public GitHub UI automation
+
+- **ID:** ai-2026-12-04T05-01-57-866Z
+- **Timestamp:** 2026-12-04T05:01:57.866Z
+- **Category:** test-generation,debugging
+- **Tool:** GitHub Copilot
+- **Model:** MAI Code 2 Flash
+- **Prompt:** Implement Playwright Step 2 POM, public UI tests, selector fixes, and checklist updates
+- **Result:** Created BasePage and GitHub search repository profile page objects; added four Chromium UI tests; fixed and validated selectors; marked Step 2 complete
+- **Files:** src/pages/BasePage.ts, src/pages/GitHubSearchPage.ts, src/pages/GitHubRepositoryPage.ts, src/pages/GitHubProfilePage.ts, tests/ui/github-ui.spec.ts, CAPSTONE_PLAN.md
+- **Human review:** Human review of changes, selectors, assertions, and no-secret compliance
+- **Verification:** npm run test:ui: 4 passed in Chromium
+- **Evidence:** Local Playwright run and generated HTML report
+
+## 7. Implement remaining API, E2E, CI, and documentation increments
+
+- **ID:** ai-2026-12-05T06-34-06-181Z
+- **Timestamp:** 2026-12-05T06:34:06.181Z
+- **Category:** test-generation
+- **Tool:** GitHub Copilot
+- **Model:** MAI Code 2 Flash
+- **Prompt:** Progress the remaining capstone implementation steps and safely implement API, combined E2E, CI, utilities, and documentation
+- **Result:** Added GitHub API service, public API tests, token-gated create/UI/delete E2E test, utilities, strengthened CI workflow, and README/CAPSTONE documentation
+- **Files:** src/api/GithubApiService.ts, tests/api/github-api.spec.ts, tests/e2e/github-ui-api.spec.ts, src/utils/DataUtil.ts, src/utils/ScreenshotUtil.ts, .github/workflows/playwright.yml, README.md, CAPSTONE_PLAN.md
+- **Human review:** Human review required: inspect generated code, secrets, assertions, and workflow behavior
+- **Verification:** API suite: 3 passed, 1 skipped; E2E suite: 1 skipped without token; TypeScript and workflow diagnostics: no errors
+- **Evidence:** Local Playwright API/E2E runs on 2026-12-05
+
+## 8. Complete utility and final documentation milestones
+
+- **ID:** ai-2026-12-05T06-39-14-055Z
+- **Timestamp:** 2026-12-05T06:39:14.055Z
+- **Category:** test-maintenance
+- **Tool:** GitHub Copilot
+- **Model:** MAI Code 2 Flash
+- **Prompt:** Add reusable API assertions, traceability documentation, and complete framework checklist statuses
+- **Result:** Added ApiAssertionUtil usage, requirement/test-case traceability document, and completed framework/CI/documentation checklist entries
+- **Files:** src/utils/ApiAssertionUtil.ts, tests/api/github-api.spec.ts, REQUIREMENTS_AND_TEST_CASES.md, CAPSTONE_PLAN.md
+- **Human review:** Human review required: validate assertions, annotations, requirements mapping, and final plan statuses
+- **Verification:** UI suite 4 passed; API suite 3 passed and 1 skipped; diagnostics no errors; git diff check no whitespace errors
+- **Evidence:** Local Playwright runs and repository review on 2026-12-05
+
+## 9. Remove obsolete sample tests and complete final validation
+
+- **ID:** ai-2026-12-05T06-42-16-071Z
+- **Timestamp:** 2026-12-05T06:42:16.071Z
+- **Category:** test-maintenance
+- **Tool:** GitHub Copilot
+- **Model:** MAI Code 2 Flash
+- **Prompt:** Clean up the original Playwright sample test and perform final Chromium validation
+- **Result:** Removed tests/example.spec.ts, ignored macOS metadata, and confirmed final public suite remains healthy
+- **Files:** tests/example.spec.ts, .gitignore
+- **Human review:** Human review confirmed sample-only test removal and no secret exposure
+- **Verification:** Final Chromium suite: 7 passed, 2 skipped due to missing token
+- **Evidence:** Local Playwright run on 2026-12-05
 
