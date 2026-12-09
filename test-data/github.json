@@ -10,5 +10,22 @@
   "notFoundRepository": {
     "owner": "SadiyaRehamani",
     "name": "repository-that-does-not-exist-aiqe-capstone"
-  }
+  },
+  "e2eRepository": {
+    "namePrefix": "aiqe-e2e"
+  },
+  "apiRepositoryCases": [
+    {
+      "owner": "SadiyaRehamani",
+      "name": "AIQE_Capstone_B6_Sadiya",
+      "expectedStatus": 200,
+      "scenario": "Existing public repository"
+    },
+    {
+      "owner": "SadiyaRehamani",
+      "name": "repository-that-does-not-exist-aiqe-capstone",
+      "expectedStatus": 404,
+      "scenario": "Missing repository"
+    }
+  ]
 }

@@ -1,4 +1,5 @@
 import { APIResponse, expect } from '@playwright/test';
+import { HttpStatus } from '../enums/HttpStatus';
 
 export class ApiAssertionUtil {
   static async assertRepositoryDetailResponse(
@@ -7,7 +8,7 @@ export class ApiAssertionUtil {
   ): Promise<Record<string, any>> {
     const body = await this.expectJsonProperty(
       response,
-      200,
+      HttpStatus.OK,
       'full_name',
       `${repository.owner}/${repository.name}`,
     );
@@ -17,7 +18,7 @@ export class ApiAssertionUtil {
 
   static async expectJsonProperty(
     response: APIResponse,
-    status: number,
+    status: HttpStatus,
     property: string,
     expected: unknown,
   ): Promise<Record<string, any>> {
@@ -27,7 +28,11 @@ export class ApiAssertionUtil {
     return body;
   }
 
-  static async expectJsonMessage(response: APIResponse, status: number, message: string): Promise<Record<string, any>> {
+  static async expectJsonMessage(
+    response: APIResponse,
+    status: HttpStatus,
+    message: string,
+  ): Promise<Record<string, any>> {
     expect(response.status()).toBe(status);
     const body = await response.json() as Record<string, any>;
     expect(body.message).toBe(message);

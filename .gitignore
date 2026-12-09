@@ -9,5 +9,9 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 
+# Allure reports
+/allure-results/
+/allure-report/
+
 .DS_Store
 *.docx

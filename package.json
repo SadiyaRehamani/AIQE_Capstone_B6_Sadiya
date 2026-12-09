@@ -11,15 +11,27 @@
     "test:e2e": "playwright test tests/e2e --project=chromium",
     "test:report": "playwright show-report",
     "ai:log": "node scripts/log-ai-usage.js",
-    "ai:report": "node scripts/report-ai-usage.js"
+    "ai:report": "node scripts/report-ai-usage.js",
+    "allure:clean": "node -e \"require('fs').rmSync('allure-results',{recursive:true,force:true}); require('fs').rmSync('allure-report',{recursive:true,force:true})\"",
+    "allure:generate": "npm run allure:clean && npx playwright test --project=chromium && allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results"
   },
-  "keywords": ["playwright", "typescript", "aiqe", "github", "testing"],
+  "keywords": [
+    "playwright",
+    "typescript",
+    "aiqe",
+    "github",
+    "testing"
+  ],
   "author": "Sadiya Rehamani",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0",
     "dotenv": "^17.2.3"
   }
 }
