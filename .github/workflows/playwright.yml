@@ -32,6 +32,9 @@ jobs:
         run: npm run test:ui
 
       - name: Run public API tests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+          GITHUB_USERNAME: ${{ secrets.GH_USERNAME }}
         run: npm run test:api
 
       - name: Upload Playwright artifacts
