@@ -7,7 +7,10 @@ export class GitHubRepositoryPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.repositoryHeading = page.locator('[itemprop="name"]');
+    this.repositoryHeading = page
+      .getByRole('navigation', { name: 'Breadcrumbs' })
+      .getByRole('link')
+      .last();
     this.codeTab = page.getByRole('link', { name: /^Code$/ });
   }
 

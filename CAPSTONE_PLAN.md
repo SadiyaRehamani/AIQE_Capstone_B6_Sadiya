@@ -14,7 +14,7 @@ Use this document as the daily implementation and interview-preparation checklis
 - [x] Implement UI automation
 - [x] Implement API automation
 - [x] Implement combined UI/API scenario
-- [x] Complete CI workflow
+- [ ] Complete CI workflow
 - [ ] Final documentation and viva preparation
 
 ## Daily workflow
@@ -50,23 +50,21 @@ Status: Complete
 - [x] Add screenshots and traces for failures.
 - [x] Add `.env.example` and ignore `.env`.
 - [x] Add npm scripts for focused suites.
-- [x] Replace sample tests during Step 2.
+- [ ] Replace sample tests during Step 2.
 
 ## Step 2 — Replace sample tests and add public UI coverage
 
-Status: Complete
-
-- [x] Remove Playwright documentation sample tests.
-- [x] Create `BasePage` with reusable navigation and screenshot helpers.
-- [x] Create `GitHubSearchPage`.
-- [x] Create `GitHubRepositoryPage`.
-- [x] Create `GitHubProfilePage`.
-- [x] Add public repository search test.
-- [x] Add repository-details test.
-- [x] Add public profile test.
-- [x] Add unsuccessful repository-search test.
-- [x] Keep assertions meaningful and stable.
-- [x] Run only the UI suite in Chromium.
+- [ ] Remove Playwright documentation sample tests.
+- [ ] Create `BasePage` with reusable navigation and screenshot helpers.
+- [ ] Create `GitHubSearchPage`.
+- [ ] Create `GitHubRepositoryPage`.
+- [ ] Create `GitHubProfilePage`.
+- [ ] Add public repository search test.
+- [ ] Add repository-details test.
+- [ ] Add public profile test.
+- [ ] Add unsuccessful repository-search test.
+- [ ] Keep assertions meaningful and stable.
+- [ ] Run only the UI suite in Chromium.
 
 Suggested command:
 
@@ -83,17 +81,15 @@ Evidence to retain:
 
 ## Step 3 — Implement API automation
 
-Status: Complete
-
-- [x] Create `EnvConfig` helpers for API configuration.
-- [x] Create `GithubApiService`.
-- [x] Add reusable GET, POST, and DELETE request methods.
-- [x] Add status-code and response-body assertions.
-- [x] Add public repository details test.
-- [x] Add public repository list test.
-- [x] Add failed repository request test.
-- [x] Add authenticated-user test only after secure token setup.
-- [x] Never log or commit an access token.
+- [ ] Create `EnvConfig` helpers for API configuration.
+- [ ] Create `GithubApiService`.
+- [ ] Add reusable GET, POST, and DELETE request methods.
+- [ ] Add status-code and response-body assertions.
+- [ ] Add public repository details test.
+- [ ] Add public repository list test.
+- [ ] Add failed repository request test.
+- [ ] Add authenticated-user test only after secure token setup.
+- [ ] Never log or commit an access token.
 
 Suggested command:
 
@@ -103,15 +99,13 @@ npm run test:api
 
 ## Step 4 — Implement combined UI + API scenario
 
-Status: Complete
-
-- [x] Define a unique repository name from test data or timestamp.
-- [x] Create a repository using the API.
-- [x] Open and verify the repository in Chromium.
-- [x] Delete the repository using the API.
-- [x] Verify cleanup.
-- [x] Add failure cleanup using Playwright hooks or try/finally.
-- [x] Keep this test separate because it modifies remote resources.
+- [ ] Define a unique repository name from test data or timestamp.
+- [ ] Create a repository using the API.
+- [ ] Open and verify the repository in Chromium.
+- [ ] Delete the repository using the API.
+- [ ] Verify cleanup.
+- [ ] Add failure cleanup using Playwright hooks or try/finally.
+- [ ] Keep this test separate because it modifies remote resources.
 
 Suggested command:
 
@@ -121,56 +115,48 @@ npm run test:e2e
 
 ## Step 5 — Add framework utilities and data management
 
-Status: Complete
-
-- [x] Add `DataUtil` for JSON test data.
-- [x] Add `ScreenshotUtil` for named evidence capture.
-- [x] Add reusable API assertion methods.
-- [x] Add a framework README for components and conventions.
-- [x] Add test annotations for behavior and requirements.
+- [ ] Add `DataUtil` for JSON test data.
+- [ ] Add `ScreenshotUtil` for named evidence capture.
+- [ ] Add reusable API assertion methods.
+- [ ] Add a framework README for components and conventions.
+- [ ] Add test annotations for behavior and requirements.
 
 ## Step 6 — Strengthen GitHub Actions CI
 
-Status: Complete
-
-- [x] Install npm dependencies with `npm ci`.
-- [x] Install Chromium and required operating-system dependencies.
-- [x] Run public UI tests in CI.
-- [x] Run public API tests in CI.
-- [x] Add repository secrets only for authenticated tests.
-- [x] Upload HTML report on success or failure.
-- [x] Upload screenshots and traces.
-- [x] Add the correct workflow permissions.
-- [x] Consider separating destructive E2E tests from pull-request CI.
+- [ ] Install npm dependencies with `npm ci`.
+- [ ] Install Chromium and required operating-system dependencies.
+- [ ] Run public UI tests in CI.
+- [ ] Run public API tests in CI.
+- [ ] Add repository secrets only for authenticated tests.
+- [ ] Upload HTML report on success or failure.
+- [ ] Upload screenshots and traces.
+- [ ] Add the correct workflow permissions.
+- [ ] Consider separating destructive E2E tests from pull-request CI.
 
 ## Step 7 — Documentation and evidence
 
-Status: Complete
-
-- [x] Complete the README setup and execution instructions.
-- [x] Document framework architecture and page/service responsibilities.
-- [x] Maintain requirement-review and test-case documents.
-- [x] Maintain AI usage JSONL evidence.
-- [x] Generate the human-readable AI usage report.
-- [x] Add a responsible-AI checklist.
-- [x] Add security guidance for `.env` and GitHub tokens.
-- [x] Document known limitations and future improvements.
+- [ ] Complete the README setup and execution instructions.
+- [ ] Document framework architecture and page/service responsibilities.
+- [ ] Maintain requirement-review and test-case documents.
+- [ ] Maintain AI usage JSONL evidence.
+- [ ] Generate the human-readable AI usage report.
+- [ ] Add a responsible-AI checklist.
+- [ ] Add security guidance for `.env` and GitHub tokens.
+- [ ] Document known limitations and future improvements.
 
 ## Step 8 — Presentation and viva readiness
 
-Status: Preparation record available; live demonstration pending
-
-- [x] Prepare a short architecture diagram.
-- [x] Demonstrate local UI test execution.
-- [x] Demonstrate API test execution.
+- [ ] Prepare a short architecture diagram.
+- [ ] Demonstrate local UI test execution.
+- [ ] Demonstrate API test execution.
 - [ ] Demonstrate one combined scenario.
-- [x] Explain POM and BasePage decisions.
-- [x] Explain API service-layer decisions.
-- [x] Explain configuration and test-data choices.
-- [x] Explain CI and artifact publishing.
-- [x] Explain each AI-assisted role: reviewer, designer, generator, advisor, debugger.
-- [x] Explain human review and responsible-AI controls.
-- [x] Prepare a concise viva story:
+- [ ] Explain POM and BasePage decisions.
+- [ ] Explain API service-layer decisions.
+- [ ] Explain configuration and test-data choices.
+- [ ] Explain CI and artifact publishing.
+- [ ] Explain each AI-assisted role: reviewer, designer, generator, advisor, debugger.
+- [ ] Explain human review and responsible-AI controls.
+- [ ] Prepare a concise viva story:
   1. Requirement analysis
   2. Framework design
   3. UI implementation
@@ -182,14 +168,14 @@ Status: Preparation record available; live demonstration pending
 
 ## Responsible-AI checklist for every change
 
-- [x] No access tokens or secrets were shared with AI.
-- [x] AI-generated code was reviewed by a human.
-- [x] Selectors and assertions were validated.
-- [x] Tests were executed locally.
-- [x] Failure cleanup was considered.
-- [x] Sensitive data was excluded from prompts and logs.
-- [x] The change and verification evidence was recorded.
-- [x] The author remains responsible for correctness and security.
+- [ ] No access tokens or secrets were shared with AI.
+- [ ] AI-generated code was reviewed by a human.
+- [ ] Selectors and assertions were validated.
+- [ ] Tests were executed locally.
+- [ ] Failure cleanup was considered.
+- [ ] Sensitive data was excluded from prompts and logs.
+- [ ] The change and verification evidence were recorded.
+- [ ] The author remains responsible for correctness and security.
 
 ## Common commands
 

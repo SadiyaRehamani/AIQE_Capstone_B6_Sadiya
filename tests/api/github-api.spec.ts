@@ -14,8 +14,8 @@ test.describe('GitHub public API coverage', () => {
       { type: 'behavior', description: 'Verify public repository details through GitHub REST API' },
       { type: 'requirement', description: 'API-1: retrieve public repository details' },
     );
-    const githubApi = new GithubApiService(request);
 
+    const githubApi = new GithubApiService(request);
     const response = await githubApi.getRepository(publicRepository.owner, publicRepository.name);
 
     await ApiAssertionUtil.assertRepositoryDetailResponse(response, publicRepository);

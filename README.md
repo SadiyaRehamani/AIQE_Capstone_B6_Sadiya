@@ -81,34 +81,11 @@ npm run test:report
 
 `playwright.config.ts` contains the test directory, browser projects, retries, workers, trace settings, and HTML reporting configuration.
 
-Playwright currently runs a single Desktop Chromium project. The framework can be extended with additional browser projects when needed.
-
-## Framework architecture
-
-- `src/pages/` contains Page Object Model classes for GitHub UI interactions.
-- `src/api/GithubApiService.ts` centralizes public and authenticated GitHub REST API operations.
-- `src/config/env.ts` loads local environment variables and supplies safe public defaults.
-- `src/utils/` contains reusable JSON data and screenshot helpers.
-- `test-data/github.json` stores non-secret repository and profile test data.
-- `tests/ui/` covers public GitHub UI behavior.
-- `tests/api/` validates public API responses and optional authenticated access.
-- `tests/e2e/` contains the token-gated repository create/UI verify/delete scenario.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    T[Playwright Tests] --> P[Page Objects]
-    T --> A[GitHub API Service]
-    T --> U[Data and Assertion Utilities]
-    P --> G[GitHub UI]
-    A --> R[GitHub REST API]
-    T --> X[HTML Report and Failure Artifacts]
-```
+Playwright currently tests Desktop Chromium, Firefox, and WebKit. Mobile and branded-browser projects can be enabled in the configuration as needed.
 
 ## Continuous integration
 
-`.github/workflows/playwright.yml` runs public UI and API suites on pushes and pull requests. It installs npm dependencies and Chromium, then uploads reports, screenshots, and traces. The destructive authenticated E2E suite is only enabled for push events and requires `GITHUB_TOKEN` and `GITHUB_USERNAME` repository secrets.
+`.github/workflows/playwright.yml` runs the suite on pushes and pull requests targeting `main` or `master`. It installs dependencies and browsers, executes all tests, and uploads the HTML report as a workflow artifact.
 
 ## AI-assisted development
 
@@ -150,17 +127,6 @@ Commit both `usage.jsonl` and `report.md` so the evidence remains visible in Git
 - Use meaningful summaries instead of copying sensitive source or prompt content.
 - Test results and CI artifacts support the human-review record.
 - The project owner remains responsible for correctness, security, licensing, and final decisions.
-
-## Security and limitations
-
-- Never commit `.env`, access tokens, cookies, or credentials.
-- The destructive E2E test requires `GITHUB_TOKEN` and is excluded from pull-request CI runs.
-- Public GitHub tests depend on network availability and public repository/profile state.
-- GitHub API rate limits may affect public and authenticated test runs.
-- Repository names use timestamps to avoid collisions; cleanup is implemented in `try/finally`.
-- Optional authenticated tests skip when `GITHUB_TOKEN` is not configured.
-
-Known future improvements include reusable API assertion helpers, test annotations, wider browser coverage, and dedicated requirement/test-case documentation.
 
 ## Contributing workflow
 
