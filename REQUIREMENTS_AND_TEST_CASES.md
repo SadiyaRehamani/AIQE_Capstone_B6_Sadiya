@@ -71,3 +71,56 @@
 - GitHub Actions separates public tests from destructive authenticated testing.
 - Repository secrets are used for authenticated CI operations.
 - Human review is required for selectors, assertions, workflow secrets, cleanup, and AI evidence.
+*********************************************
+
+UI Tests
+	1	Search for a Public Repository
+	◦	Open Git hub.
+	◦	Enter repository name in search.
+	◦	Verify search results contain the expected repository owner and name in URL
+	2	Open Public Repository Details
+	◦	Open the specified repository
+	◦	Verify repository name.
+	◦	Verify code tab exists
+	3	Open a Public Profile and View Repositories
+	◦	Navigate to a public repository of owner
+	◦	Verify the URL
+	1	Handle Unsuccessful Repository Search
+	◦	Search for a non-existent repository.
+	◦	Verify the URL lands in search page.
+	◦	verify the result result 0
+
+API Tests
+	1	Retrieve Public Repository Details
+	◦	GET /repos/{owner}/{repo}
+	◦	Verify response status is 200 OK.
+	◦	Validate repository details in the response body.
+	2	List Public Repositories
+	◦	GET /repositories or relevant endpoint.
+	◦	Verify status code is 200 OK.
+	◦	Verify the array is retrieved
+	◦	verify the length of the body is greater than 0
+	3	Handle Missing Repository
+	◦	Request a repository that does not exist.
+	◦	Verify status code is 404 Not Found.
+	◦	Validate error message.
+	4	Retrieve Authenticated User
+	◦	GET /user
+	◦	Verify status code is 200 OK.
+	◦	Validate authenticated user details.
+	◦	Verify unauthorized request returns 401 Unauthorized.
+
+End-to-End (E2E) Test
+Create, Verify, and Delete Repository
+	1	Create a new repository using API Post function
+           Verify the response and the name of the repository
+           Mark the  created status as True
+
+    2.    Verify repository is successfully created via UI chromium browser
+            Verify the Repository name
+             Validate the Repository
+            Capture the screenshot
+
+    3.  Delete the repository
+         Verify the repository is deleted and verify the status
+         Mark the created status - false

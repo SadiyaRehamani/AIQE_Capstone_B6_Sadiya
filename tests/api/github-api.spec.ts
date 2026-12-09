@@ -29,8 +29,9 @@ test.describe('GitHub public API coverage', () => {
   });
 
   test('lists public repositories', async ({ githubApi, githubData }) => {
+    // Act
     const response = await githubApi.getPublicRepositories(githubData.publicProfile.username);
-
+    // Assert
     expect(response.status()).toBe(HttpStatus.OK);
     const body = await response.json();
     expect(Array.isArray(body)).toBe(true);
@@ -40,8 +41,9 @@ test.describe('GitHub public API coverage', () => {
   test('gets the authenticated user when a token is configured', async ({ githubApi }) => {
     test.skip(!env.githubToken, 'GITHUB_TOKEN is not configured');
 
+    // Act
     const response = await githubApi.getAuthenticatedUser();
-
+    // Assert
     expect(response.status()).toBe(HttpStatus.OK);
     const body = await response.json();
     expect(typeof body.login).toBe('string');
