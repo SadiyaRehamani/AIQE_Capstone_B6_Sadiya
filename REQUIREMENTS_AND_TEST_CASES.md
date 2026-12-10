@@ -5,10 +5,10 @@
 | Feature | Implementation | Evidence |
 |---|---|---|
 | Chromium UI automation | Playwright TypeScript tests | `tests/ui/`, `playwright.config.ts` |
-| Public API automation | Playwright APIRequestContext and GitHub service layer | `tests/api/`, `src/api/GithubApiService.ts` |
+| Public API automation | Playwright APIRequestContext and GitHub service layer | `tests/api/`, `src/services/GithubApiService.ts` |
 | Page Object Model | Search, repository, and profile page classes | `src/pages/` |
 | Base page | Shared navigation and page behavior | `src/pages/BasePage.ts` |
-| API service layer | Reusable GET, POST, and DELETE methods | `src/api/GithubApiService.ts` |
+| API service layer | Reusable GET, POST, and DELETE methods | `src/services/GithubApiService.ts` |
 | API assertion utilities | Reusable status, property, and message assertions | `src/utils/ApiAssertionUtil.ts` |
 | Configuration management | Environment variables and `.env.example` | `src/config/env.ts`, `.env.example` |
 | Test-data management | JSON repository and profile data | `test-data/github.json` |

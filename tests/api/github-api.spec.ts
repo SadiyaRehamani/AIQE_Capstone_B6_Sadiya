@@ -4,7 +4,7 @@ import { env } from '../../src/config/env';
 import { HttpStatus } from '../../src/enums/HttpStatus';
 
 test.describe('GitHub public API coverage', () => {
-  test('repository scenarios', async ({ githubApi, githubData }, testInfo) => {
+  test('repository scenarios', async ({ githubService, githubData }, testInfo) => {
     for (const repositoryCase of githubData.apiRepositoryCases) {
       await test.step(repositoryCase.scenario, async () => {
         testInfo.annotations.push(
@@ -17,7 +17,7 @@ test.describe('GitHub public API coverage', () => {
           },
         );
 
-        const response = await githubApi.getRepository(repositoryCase.owner, repositoryCase.name);
+        const response = await githubService.getRepository(repositoryCase.owner, repositoryCase.name);
 
         if (repositoryCase.expectedStatus === HttpStatus.OK) {
           await ApiAssertionUtil.assertRepositoryDetailResponse(response, repositoryCase);
@@ -28,9 +28,9 @@ test.describe('GitHub public API coverage', () => {
     }
   });
 
-  test('lists public repositories', async ({ githubApi, githubData }) => {
+  test('lists public repositories', async ({ githubService, githubData }) => {
     // Act
-    const response = await githubApi.getPublicRepositories(githubData.publicProfile.username);
+    const response = await githubService.getPublicRepositories(githubData.publicProfile.username);
     // Assert
     expect(response.status()).toBe(HttpStatus.OK);
     const body = await response.json();
@@ -38,11 +38,11 @@ test.describe('GitHub public API coverage', () => {
     expect(body.length).toBeGreaterThan(0);
   });
 
-  test('gets the authenticated user when a token is configured', async ({ githubApi }) => {
+  test('gets the authenticated user when a token is configured', async ({ githubService }) => {
     test.skip(!env.githubToken, 'GITHUB_TOKEN is not configured');
 
     // Act
-    const response = await githubApi.getAuthenticatedUser();
+    const response = await githubService.getAuthenticatedUser();
     // Assert
     expect(response.status()).toBe(HttpStatus.OK);
     const body = await response.json();

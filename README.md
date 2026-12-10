@@ -108,7 +108,7 @@ A Playwright and TypeScript quality engineering capstone that automates public a
 .github/workflows/       GitHub Actions CI workflow
 ai-usage/                AI usage evidence, report, and governance
 scripts/                 AI usage log/report utilities
-src/api/                 GitHub API service layer
+src/services/            GitHub API service layer
 src/config/              Environment configuration
 src/enums/               HTTP status constants
 src/fixtures/            Custom Playwright fixtures

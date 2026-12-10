@@ -1,14 +1,14 @@
 import { test as base, APIRequestContext } from '@playwright/test';
 import githubData from '../../test-data/github.json';
-import { GithubApiService } from '../api/GithubApiService';
+import { GithubApiService } from '../services/GithubApiService';
 
 export type GitHubFixtures = {
-  githubApi: GithubApiService;
+  githubService: GithubApiService;
   githubData: typeof githubData;
 };
 
 export const test = base.extend<GitHubFixtures>({
-  githubApi: async ({ request }: { request: APIRequestContext }, use) => {
+  githubService: async ({ request }: { request: APIRequestContext }, use) => {
     await use(new GithubApiService(request));
   },
   githubData: async ({}, use) => {
