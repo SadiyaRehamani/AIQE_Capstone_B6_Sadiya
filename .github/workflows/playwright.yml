@@ -14,6 +14,9 @@ jobs:
   public-tests:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    env:
+      GITHUB_UI_BASE_URL: ${{ vars.UI_BASE_URL }}
+      GITHUB_API_BASE_URL: ${{ vars.API_BASE_URL }}
 
     steps:
       - uses: actions/checkout@v4
@@ -30,15 +33,10 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run public UI tests
-        env:
-          GITHUB_UI_BASE_URL: https://github.com
-          GITHUB_API_BASE_URL: https://api.github.com
         run: npm run test:ui
 
       - name: Run public API tests
         env:
-          GITHUB_UI_BASE_URL: https://github.com
-          GITHUB_API_BASE_URL: https://api.github.com
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
           GITHUB_USERNAME: ${{ secrets.GH_USERNAME }}
         run: npm run test:api
@@ -58,6 +56,9 @@ jobs:
     if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
     timeout-minutes: 30
     runs-on: ubuntu-latest
+    env:
+      GITHUB_UI_BASE_URL: ${{ vars.UI_BASE_URL }}
+      GITHUB_API_BASE_URL: ${{ vars.API_BASE_URL }}
 
     steps:
       - uses: actions/checkout@v4
@@ -75,8 +76,6 @@ jobs:
 
       - name: Run destructive combined E2E test
         env:
-          GITHUB_UI_BASE_URL: https://github.com
-          GITHUB_API_BASE_URL: https://api.github.com
           GITHUB_TOKEN: ${{ secrets.GH_PAT }}
           GITHUB_USERNAME: ${{ secrets.GH_USERNAME }}
         run: npm run test:e2e
